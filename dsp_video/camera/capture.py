@@ -1,21 +1,28 @@
 import cv2 as cv
-import functions as fun
 
-capture=cv.VideoCapture("data/cat.mp4");
+def read_camera(video):
+    capture=cv.VideoCapture(video);
+    if not capture.isOpened():
+        print("error, no capture opened")
+        return
+        
+    while True:
+        isTrue,frame = capture.read()
+        frame_resize=rescale(frame,scale=0.40) #choosing size of an image
+        if not isTrue:
+            break
+        yield frame_resize # yield instead of return for returning every frame
 
-width, height = fun.readpar(capture)
-#test
-while True:
-
-    isTrue,frame = capture.read()
-    frame_resize=fun.rescale(frame,scale=0.40) #choosing size of an image
-
-
-    cv.imshow('Video',frame_resize)
-    if cv.waitKey(20) & 0xFF ==ord('s'):
-        break
+    capture.release()
    
+    
+def rescale(frame,scale =0.75):
+        if frame is None:
+             return None
+        width=int(frame.shape[1]*scale)
+        height=int(frame.shape[0]*scale)
+        
+        dimensions=(width,height)
+        
+        return cv.resize(frame,dimensions, interpolation = cv.INTER_AREA)
 
-capture.release()
-cv.destroyAllWindows()
-cv.waitKey(0)
