@@ -14,7 +14,7 @@ def read_camera(video):
         yield frame_resize # yield instead of return for returning every frame
 
     capture.release()
-   
+
     
 def rescale(frame,scale =0.75):
         if frame is None:
