@@ -8,7 +8,7 @@ def read_camera(video):
         
     while True:
         isTrue,frame = capture.read()
-        frame_resize=rescale(frame,scale=0.40) #choosing size of an image
+        frame_resize=rescale(frame,scale=0.70) #choosing size of an image
         if not isTrue:
             break
         yield frame_resize # yield instead of return for returning every frame
