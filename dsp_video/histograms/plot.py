@@ -1,50 +1,45 @@
-from calibration.processing import hsv_filter
-
 import matplotlib.pyplot as plt
 import cv2 as cv
 
-def plot_hist(hist_list):
+# def plot():
+    
+#     for p in paths:
+#         frame = cv.imread(p)
+#         h,s,v,frame_skin=hsv_filter(frame)
+#         hist_list.append((h,s,v,p))
+#         images.append(frame)
+#     plot_hist(hist_list)
 
+#     for i, img in enumerate(images):
+#         scaled=cv.resize(img,None,fx=0.5,fy=0.5)
+#         cv.imshow(f'{i}',scaled)
+    
+
+def plot_hist(frame):
+    plt.ion()
+    frame_hsv=cv.cvtColor(frame,cv.COLOR_BGR2HSV)
+
+    # hist_s=cv.calcHist([frame_hsv],[1],None,[256],[0,256])
+    # hist_v=cv.calcHist([frame_hsv],[2],None,[256],[0,256])
+    hist_h=cv.calcHist([frame_hsv],[0],None,[180],[0,180])
 
     plt.figure("Hue")
-    for i, (h,s,v,p) in enumerate(hist_list):
-        plt.plot(h,label=f'H{i}{p}')
-        plt.title("Hue")
-        plt.legend()
-        
-    plt.figure("Saturation")
-    for i, (h,s,v,p) in enumerate(hist_list):
-        plt.plot(s,label=f'S{i}{p}')
-        plt.title("Saturation")
-        plt.legend()
-        
-    plt.figure("Volume")
-    for i, (h,s,v,p) in enumerate(hist_list):
-        plt.plot(v,label=f'V{i}{p}')
-        plt.title("Volume")
-        plt.legend()
-    
+    plt.plot(hist_h,label="Hue")
+    plt.title("Hue")
+    plt.legend()
+
     plt.show()
-
-def plot():
-    paths = [
-        r"data/hand (1).jpg", r"data/hand (2).jpg",
-        ]
-    images=[] 
-    hist_list=[]
-    for p in paths:
-        frame = cv.imread(p)
-        h,s,v,frame_skin=hsv_filter(frame)
-        hist_list.append((h,s,v,p))
-        images.append(frame)
-    plot_hist(hist_list)
-
-    for i, img in enumerate(images):
-        scaled=cv.resize(img,None,fx=0.5,fy=0.5)
-        cv.imshow(f'{i}',scaled)
-    
-    cv.waitKey(0)
-    cv.destroyAllWindows()
-
+    plt.pause(0.001)
+        
+    # plt.figure("Saturation")
+    # plt.plot(hist_s,label="Saturation")
+    # plt.title("Saturation")
+    # plt.legend()
+        
+    # plt.figure("Volume")
+    # plt.plot(hist_v,label="Volume")
+    # plt.title("Volume")
+    # plt.legend()
+    # plt.show()
     return 0
     

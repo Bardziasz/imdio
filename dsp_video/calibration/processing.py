@@ -3,29 +3,14 @@ import numpy as np
 
 def soft_filter(frame):
 
-   #zwiększenie koloru czerwonego
-   hsv=cv.cvtColor(frame,cv.COLOR_BGR2HSV)
-   h,s,v=cv.split(hsv)
-   mask_red= ((h<30) | (h>160))
-   s[mask_red]=np.clip(s[mask_red]*1.5,0,255)
-   hsv= cv.merge([h,s,v])
-   frame=cv.cvtColor(hsv,cv.COLOR_HSV2BGR)
+   # zwiększenie koloru czerwonego
+   # hsv=cv.cvtColor(frame,cv.COLOR_BGR2HSV)
+   # h,s,v=cv.split(hsv)
+   # mask_red= ((h<10) | (h>170))
+   # s[mask_red]=np.clip(s[mask_red]*1.5,0,255)
+   # hsv= cv.merge([h,s,v])
+   # frame=cv.cvtColor(hsv,cv.COLOR_HSV2BGR)
    
-   # piksele które mają R/B i R/G przechodzą przez filtr
-   B,G,R = cv.split(frame)
-   B = B.astype(float)
-   G = G.astype(float)
-   R = R.astype(float)
-   
-   B[B==0]=1e-6
-   G[G==0]=1e-6
-   B_div=R/B
-   G_div=R/G
-
-   mask= (G_div >=1) & (B_div >=1)
-   empty=np.zeros_like(frame)
-   empty[mask]=frame[mask]
-   frame=empty
    
    #proste filtry usuwające szum 
    frame=cv.GaussianBlur(frame, (5,5), cv.BORDER_DEFAULT)
@@ -46,22 +31,37 @@ def soft_filter(frame):
 def hsv_filter(frame):
     
    frame_hsv=cv.cvtColor(frame,cv.COLOR_BGR2HSV)
-   h,s,v=cv.split(frame_hsv)
-
    hist_h=cv.calcHist([frame_hsv],[0],None,[180],[0,180])
-   hist_s=cv.calcHist([frame_hsv],[1],None,[256],[0,256])
-   hist_v=cv.calcHist([frame_hsv],[2],None,[256],[0,256])
+   
    
    peak = np.argmax(hist_h)
-   delta=10
+   delta=15
    hmin = ( peak - delta)  % 180
    hmax= ( peak + delta)  % 180
-   lower=np.array([hmin,50,80])
-   upper=np.array([hmax,256,256])
-   mask=cv.inRange(frame_hsv,lower,upper)
+   
+   if hmin < hmax:
+      lower1=np.array([hmin,20,20]) # minimal value of saturation and volume - 50 and 80
+      upper1 =np.array([hmax,256,256])
+      mask=cv.inRange(frame_hsv,lower1, upper1)
+      lower2 = np.array([0, 0, 0])
+      upper2 = np.array([0, 0, 0])
+
+   else:
+      lower1=np.array([hmin,20,20])
+      upper1=np.array([179,255,255])
+
+      lower2=np.array([0,20,20])
+      upper2=np.array([hmax,255,255])
+
+      mask1=cv.inRange(frame_hsv,lower1,upper1)
+      mask2=cv.inRange(frame_hsv,lower2,upper2)
+
+      mask=cv.bitwise_or(mask1,mask2)
+
+
    frame_skin = cv.bitwise_and(frame,frame,mask=mask)
 
-   return hist_h,hist_s,hist_v,frame_skin,lower,upper
+   return frame_skin,lower1,upper1,lower2,upper2
 
 
 
