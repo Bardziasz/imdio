@@ -4,6 +4,7 @@
 import librosa
 import numpy
 
+
 def extract_mfcc(word, fs=16000, n_mfcc=13): # 13 mfcc's chosen
 
     mfcc = librosa.feature.mfcc(
