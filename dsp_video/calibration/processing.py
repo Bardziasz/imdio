@@ -35,7 +35,7 @@ def hsv_filter(frame):
    
    
    peak = np.argmax(hist_h)
-   delta=15
+   delta=10
    hmin = ( peak - delta)  % 180
    hmax= ( peak + delta)  % 180
    

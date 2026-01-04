@@ -13,7 +13,7 @@ import cv2 as cv
 from matplotlib import pyplot as plt
 
 def main():
-    seconds=5
+    seconds=7
     start = time.time()
 
     #kalibracja
@@ -36,7 +36,7 @@ def main():
     plot_hist(sub_frame)
     frame_calibrated,low1,up1,low2,up2=hsv_filter(sub_frame)
 
-    #czas rzeczywisty
+    #czas 
     for frame in read_camera(0):
         frame = cv.flip(frame,1)
         frame_normal = frame

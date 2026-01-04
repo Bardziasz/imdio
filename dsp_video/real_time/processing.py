@@ -33,11 +33,11 @@ def filter_threshold(frame):
     frame = cv.erode(frame, kernel1, iterations=1)
     frame = cv.dilate(frame, kernel1, iterations=1)
     frame[:,:,2]=np.clip(frame[:,:,2]*1.5,0,255)
-    # frame = cv.cvtColor(frame,cv.COLOR_HSV2BGR)
+    frame = cv.cvtColor(frame,cv.COLOR_HSV2BGR)
     frame = cv.cvtColor(frame,cv.COLOR_BGR2GRAY)
 
     frame = cv.medianBlur(frame, 5)
-    # frame = cv.bilateralFilter(frame, 9, 75, 75)
+    frame = cv.bilateralFilter(frame, 9, 75, 75)
     ret, frame=cv.threshold(frame,0,255,cv.THRESH_BINARY +cv.THRESH_OTSU) #algorytm otsu
     
     return frame
