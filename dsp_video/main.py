@@ -1,11 +1,14 @@
 import cv2 as cv
 import time
 import mediapipe as mp
+import numpy as np
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 from camera.capture import read_camera
+from gestures.matrix import get_matrix
 
 latest=None
+matrix=np.ones((15,14))
 HAND_CONNECTIONS = [
     (0, 1), (1, 2), (2, 3), (3, 4),
     (0, 5), (5, 6), (6, 7), (7, 8),
@@ -60,6 +63,8 @@ with vision.HandLandmarker.create_from_options(options) as landmarker:
                     y2 = int(hand_landmarks[end].y * h)
                     cv.line(frame, (x1, y1), (x2, y2), (255, 0, 0), 2)
 
+                get_matrix(hand_landmarks,matrix)
+        frame = cv.flip(frame,1)
         cv.imshow("Live", frame)
         if cv.waitKey(1) & 0xFF == ord('s'):
                 break
