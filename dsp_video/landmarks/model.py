@@ -4,9 +4,7 @@ import time
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
-
 #landmark detection using model and drawing functions
-
 
 latest = None
 HAND_CONNECTIONS = [
@@ -18,7 +16,8 @@ HAND_CONNECTIONS = [
     (0,17)
 ]
 
-def result_callback(result, output_image, timestamp):
+
+def result_callback(result, output_image, timestamp):  #function needs 3 arguments even though they are not used
     global latest
     latest = result
 
@@ -44,4 +43,6 @@ def landmark_drawing(hand_landmarks,frame):
         cv.line(frame, (x1, y1), (x2, y2), (255, 0, 0), 2)
     return frame
     
+
+
 
