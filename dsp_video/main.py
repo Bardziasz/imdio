@@ -5,7 +5,7 @@ import numpy as np
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 from camera.capture import read_camera
-from gestures.gestures import get_matrix,CustomGesture
+from gestures.gestures import get_matrix,CustomGesture,check_gesture
 from landmarks.model import landmark_detection,landmark_drawing,result_callback
 from camera.process_frame import process_frame
 
@@ -27,10 +27,11 @@ def main():
 
     with vision.HandLandmarker.create_from_options(options) as landmarker:
         for frame in read_camera(0):
-            frame,hand_landmarks = process_frame(frame,landmarker)
-            matrix=get_matrix(hand_landmarks)
+            frame,hand_landmarks = process_frame(frame,landmarker) #hand_landmarks are landmarks data
+            matrix=get_matrix(hand_landmarks) #getting array with distanced from landmarks
             frame=cv.flip(frame,1)
             cv.imshow("live", frame)
+
             #game input functions
             
             
@@ -42,17 +43,23 @@ def main():
             elif key == ord('d'):
                 name,num_frames=input("Give the name of the gesture and number of frames:").split()
                 num_frames=int(num_frames)
-                current_gest=CustomGesture(name,num_frames)
+                current_gest=CustomGesture(name,num_frames) #creating a gesture object
                 flag_recording = True
                 continue
 
             if flag_recording is True:
-                flag=current_gest.update(matrix)
+                flag=0
+                if len(matrix)==210:
+                    flag=current_gest.update(matrix)
                 if flag !=0:
+                    current_gest.calculate_gesture()
                     gestures_buffer.append(current_gest)
                     current_gest=None
                     flag_recording = False
-         
+                    # print(gestures_buffer[-1].data)
+            error=check_gesture(matrix,gestures_buffer)
+            if error != None:
+                print(error)
 
 
                 
