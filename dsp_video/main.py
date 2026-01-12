@@ -7,11 +7,11 @@ from mediapipe.tasks.python import vision
 from camera.capture import read_camera
 from gestures.gestures import get_matrix,CustomGesture
 from landmarks.model import landmark_detection,landmark_drawing,result_callback
-from process_frame import process_frame
+from camera.process_frame import process_frame
 
 
 options = vision.HandLandmarkerOptions(
-        base_options=python.BaseOptions(model_asset_path="C:\Projects\Design_lab\imdio\dsp_video\hand_landmarker.task"),
+        base_options=python.BaseOptions(model_asset_path="C:\Projects\Design_lab\imdio\dsp_video\landmarks\hand_landmarker.task"),
         running_mode=vision.RunningMode.LIVE_STREAM,
         num_hands=1,
         min_hand_detection_confidence=0.5,
@@ -32,17 +32,20 @@ def main():
             frame=cv.flip(frame,1)
             cv.imshow("live", frame)
             #game input functions
-
+            
             
             key= cv.waitKey(1) & 0xFF
+
             if key == ord('s'):
                 break
+
             elif key == ord('d'):
                 name,num_frames=input("Give the name of the gesture and number of frames:").split()
                 num_frames=int(num_frames)
                 current_gest=CustomGesture(name,num_frames)
                 flag_recording = True
                 continue
+
             if flag_recording is True:
                 flag=current_gest.update(matrix)
                 if flag !=0:

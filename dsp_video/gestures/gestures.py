@@ -18,7 +18,7 @@ def get_matrix(hand_landmarks):
             y2=hand_landmarks[j].y
 
             d=math.sqrt((x2-x1)**2+(y2-y1)**2)       
-            matrix.append((i,j,d))
+            matrix.append((d))  
     return matrix
 
 
@@ -28,17 +28,31 @@ class CustomGesture:
         self.name=name
         self.num_frames=num_frames
         self.buffer=[]
+        self.data =np.zeros(21)
 
     def update(self, matrix):
         if matrix is None:
             return  0
-        # self.data = np.vstack([self.data, matrix]) matrix input will be fixed later
+        self.data=np.vstack((self.data,matrix))
         if len(self.buffer) >=self.num_frames:
             flag=1
             self.buffer=[]
             return flag
         
-        return 0
+    def get_data(self):
+        return self.data
+        
+
+def calculate_gesture(data):
+   #wszystkie obliczenia związane z gestami
+   (x,y)=data.shape
+
+   for i in range(x):
+       data[i,:]=data[i,:]/data[i,8]   # data[i,8] to odległość między nadgarstkiem a pierwszym punktem środkowego palca i-tej klatki, jest wybrana jako odniesienie do normalizacji
+
+   return 0
+
+
 
 
 
