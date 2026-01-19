@@ -6,7 +6,7 @@
 2. Press the **`d`** key (make sure the GUI window is focused), then enter the **gesture name** and the **number of frames** in the command prompt.
 3. Hold your hand still until the gesture name appears on the screen.
 
-   * The **lower the displayed number**, the **better the gesture match**.
+   * The **lower the displayed number**, the **better the gesture matches**.
 4. Press the **`s`** key to exit.
 
 **Notes:**
