@@ -6,4 +6,4 @@ Usage:
 
 Notes:
 Can use multiple gestures,
-"Color_based_detection"older contains older version of program that was abandoned
+"Color_based_detection" folder contains older version of program that was abandoned
