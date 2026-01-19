@@ -12,7 +12,7 @@
 **Notes:**
 
 * Multiple gestures are supported.
-* The `Color_based_detection` folder contains an older version of the program that has been abandoned.
+* They are deleted when programs stops
 
 ---
 
