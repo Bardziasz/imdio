@@ -9,13 +9,6 @@
   * Webcam is required for gesture detection
   * Standard CPU and RAM sufficient for real-time video processing
 
-## Development Environment Setup
-
-The development environment is based on Python and its ecosystem.
-A virtual Python environment is used to isolate dependencies. All external libraries required by the application are listed in the `requirements.txt` file. The Python version used in the environment is consistent with the version specified in the *System Requirements* section.
-
-
-
 ## Application Usage
 
 ### Main Program
@@ -49,6 +42,10 @@ The repository contains the main application code along with auxiliary and legac
 * `Color_based_detection/` – legacy color-based skin detection implementation
 * `requirements.txt` – list of Python dependencies
 
+## Development Environment Setup
+
+The development environment is based on Python and its ecosystem.
+A virtual Python environment is used to isolate dependencies. All external libraries required by the application are listed in the `requirements.txt` file. The Python version used in the environment is consistent with the version specified in the *System Requirements* section.
 
 ### Pip and python version check
 
