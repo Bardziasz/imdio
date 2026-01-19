@@ -2,6 +2,7 @@ import cv2 as cv
 import math
 import numpy as np
 
+#calculating landmarks distances
 def get_matrix(hand_landmarks):
 
     if hand_landmarks is None:
@@ -21,17 +22,7 @@ def get_matrix(hand_landmarks):
             matrix.append((d))  
     return np.array(matrix)
 
-def check_gesture(matrix,gestures_buffer):
-    error=[]
-    if len(matrix)==210 and len(gestures_buffer) >=1:
-        norm_matrix=matrix/ (matrix[8]+1e-6)
-        for i,gesture in enumerate(gestures_buffer):
-            error_array= np.abs(norm_matrix - gesture.col_mean) / gesture.col_std 
-            error.append(np.mean(error_array))
-        return error
-    else:
-        return None
-
+#class containing gestures (objects)
 class CustomGesture:
 
     def __init__(self,name,num_frames):
@@ -41,35 +32,37 @@ class CustomGesture:
         self.data =[] #buffer for storing the frames
         self.col_mean=[]
         self.col_std=[]
+        self.curr_score=0
 
     def update(self, matrix):
-        if matrix is None:
-            return  0
-        
-        self.data.append(matrix) # add data
-        self.frames_collected+=1# add counter 
+        if matrix is None or len(matrix) != 210:
+            return 0
 
-        if self.frames_collected >=self.num_frames:
-            self.frames_collected=0
+        self.data.append(matrix)
+        self.frames_collected += 1
+
+        if self.frames_collected >= self.num_frames:
+            self.frames_collected = 0
             return 1
         return 0
-        
+
     def get_data(self):
         
         return np.array(self.data)
         
     def calculate_gesture(self):
    
-        #wszystkie obliczenia związane z gestami
+        #gesture paramaters calculations
+
         self.data=np.array(self.data)
         (x,y)=self.data.shape
         
         for i in range(x):
-                self.data[i,:]=self.data[i,:]/(self.data[i,8]+1e-6)   # data[i,8] to odległość między nadgarstkiem a pierwszym punktem środkowego palca i-tej klatki, jest wybrana jako odniesienie do normalizacji
+                self.data[i,:]=self.data[i,:]/(self.data[i,0]+1e-6)   # data[i,0] is distance between WRIST-THUMB_CMC gestures/(palm_indexes.png) of i-th frame, choosen for normalisation
 
         for i in range(y):
                 self.col_mean.append(np.mean(self.data[:,i])) #mean of column that has distances of specific points in every frame
-                self.col_std.append(np.std(self.data[:,i])) #same but  standard deviation
+                self.col_std.append(np.std(self.data[:,i])) #same but standard deviation
 
         return 0
 
