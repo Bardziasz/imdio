@@ -1,14 +1,24 @@
--Usage of main program:
-1. run main
-2. use 'd' key (always use keys while clicked on GUI window) , type string and number of frames into the command prompt 
-3. hold your hand still until gesture name is shown on screen, the lower the number the better gesture matches
-4. use 's' key to exit
+## Usage
 
-Notes:
-Can use multiple gestures,
-"Color_based_detection" folder contains older version of program that was abandoned
--Usage of Color_based_detection:
-1. run main
-2. fill the center square with your skin color (palm, face, etc.)
-3. Graph will pop up, if Hue is near 0 then then it will result good performance
-4. Program will show filtered frames in real-time that should contain only user's skin color
+### Main Program
+
+1. Run `main`.
+2. Press the **`d`** key (make sure the GUI window is focused), then enter the **gesture name** and the **number of frames** in the command prompt.
+3. Hold your hand still until the gesture name appears on the screen.
+
+   * The **lower the displayed number**, the **better the gesture match**.
+4. Press the **`s`** key to exit.
+
+**Notes:**
+
+* Multiple gestures are supported.
+* The `Color_based_detection` folder contains an older version of the program that has been abandoned.
+
+---
+
+### Color_based_detection (Legacy)
+
+1. Run `main`.
+2. Fill the **center square** with your skin color (palm, face, etc.).
+3. A graph will appear. If the **Hue** value is close to **0**, the performance should be good.
+4. The program will display **filtered frames in real time**, ideally containing only the user’s skin color.
