@@ -26,10 +26,10 @@
 The repository contains the main application code along with auxiliary and legacy components.
 
 * `main.py` – entry point of the application
-* 'dsp_video/' - dsp part of image processing
-* 'dsp_audio/' - dsp part of voice processing
-* 'game_engine/' - folder with game engine
-* 'dsp_video/Color_based_detection/` – legacy color-based skin detection implementation
+* `dsp_video/` - dsp part of image processing
+* `dsp_audio/` - dsp part of voice processing
+* `game_engine/` - folder with game engine
+* `dsp_video/Color_based_detection/` – legacy color-based skin detection implementation
 * `requirements.txt` – list of Python dependencies
 
 ## Development Environment Setup
