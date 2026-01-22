@@ -3,7 +3,7 @@
 ## System Requirements
 
 * **Operating Systems:** Windows 10 or 11, Linux, macOS
-* **Python Version:** Python 3.14 
+* **Python Version:** Python 3.10 – 3.12 
 * **Hardware:**
 
   * Webcam is required for gesture detection

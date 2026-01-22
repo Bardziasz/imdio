@@ -22,17 +22,16 @@ def get_matrix(hand_landmarks):
             matrix.append((d))  
     return np.array(matrix)
 
-#class containing gestures (objects)
+#class containing gesture objects
 class CustomGesture:
 
     def __init__(self,name,num_frames):
         self.name=name
-        self.num_frames=num_frames
+        self.num_frames=num_frames #frames specified by the user
         self.frames_collected=0 # loop counter
         self.data =[] #buffer for storing the frames
-        self.col_mean=[]
-        self.col_std=[]
-        self.curr_score=0
+        self.col_mean=[] # mean
+        self.col_std=[] # standard deviation
 
     def update(self, matrix):
         if matrix is None or len(matrix) != 210:

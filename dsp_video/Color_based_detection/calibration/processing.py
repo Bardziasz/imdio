@@ -40,7 +40,7 @@ def hsv_filter(frame):
    hmax= ( peak + delta)  % 180
    
    if hmin < hmax:
-      lower1=np.array([hmin,20,20]) # minimal value of saturation and volume - 50 and 80
+      lower1=np.array([hmin,20,20]) # minimal value of saturation and volume - 20 and 20
       upper1 =np.array([hmax,256,256])
       mask=cv.inRange(frame_hsv,lower1, upper1)
       lower2 = np.array([0, 0, 0])

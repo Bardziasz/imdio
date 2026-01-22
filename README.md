@@ -3,7 +3,7 @@
 ## System Requirements
 
 * **Operating Systems:** Windows 10 or 11, Linux, macOS
-* **Python Version:** Python 3.14 
+* **Python Version:** Python 3.10 – 3.12
 * **Hardware:**
 
   * Webcam is required for gesture detection
@@ -13,24 +13,11 @@
 
 ### Main Program
 
-1. Run `main`.
-2. Press the **`d`** key (make sure the GUI window is focused), then enter the **gesture name** and the **number of frames** in the command prompt.
-3. Hold your hand still until the gesture name appears on the screen.
-   The lower the displayed number, the better the gesture match.
-4. Press the **`s`** key to exit.
+1. run: $python main.py
 
-**Notes:**
 
-* Multiple gestures are supported.
 
----
 
-### dsp_video/Color_based_detection (Legacy)
-
-1. Run `main`.
-2. Fill the **center square** with your skin color (palm, face, etc.).
-3. A graph will appear. If the **Hue** value is close to **0**, good performance is expected.
-4. The program displays filtered frames in real time, which should contain only the user’s skin color.
 
 ---
 
@@ -39,7 +26,10 @@
 The repository contains the main application code along with auxiliary and legacy components.
 
 * `main.py` – entry point of the application
-* `Color_based_detection/` – legacy color-based skin detection implementation
+* 'dsp_video/' - dsp part of image processing
+* 'dsp_audio/' - dsp part of voice processing
+* 'game_engine/' - folder with game engine
+* 'dsp_video/Color_based_detection/` – legacy color-based skin detection implementation
 * `requirements.txt` – list of Python dependencies
 
 ## Development Environment Setup
@@ -53,8 +43,6 @@ A virtual Python environment is used to isolate dependencies. All external libra
 python --version
 pip --version
 ```
-
-
 
 ### Creating venv environment
 
@@ -80,15 +68,13 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-
-
-### 4 requirements.txt libraries instalation
+###  requirements.txt libraries instalation
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 5 Turning off virtual environment
+###  Turning off virtual environment
 
 After finishing work
 

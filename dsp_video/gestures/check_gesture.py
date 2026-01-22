@@ -2,7 +2,7 @@ import numpy as  np
 
 #math regarding gestures is done here
 
-#important distances of landmarks that are more susceptible to changes
+#important distances of landmarks that are more susceptible to changes of palm's rotation and position
 tip_tip_index = [70, 74, 78, 82, 138, 142, 146, 190, 194]
 tip_wrist_index = [3, 7, 11, 15, 19]
 finger_distance_index = [89, 107, 124,143, 160, 176,185, 201,203]
@@ -10,8 +10,7 @@ thum_finger_index = [67, 68, 69, 70, 74, 78, 82]
 
 distances_index= [tip_tip_index+tip_wrist_index+finger_distance_index+thum_finger_index]
 
-z_threshold_important_distances= 9 
-# z_threshold_rest=2.0
+z_threshold_important_distances= 13 #threshold chosen for gesture recognition
 
 def check_gesture(matrix,gestures_buffer):
     error=[]

@@ -13,10 +13,10 @@ import cv2 as cv
 from matplotlib import pyplot as plt
 
 def main():
-    seconds=7
+    seconds=7 #choose time before software takes snapshot of frame
     start = time.time()
 
-    #kalibracja
+    #calibration
     for frame in read_camera(0):
         frame = cv.flip(frame,1)
         frame,sub_frame=rectangle(frame)
@@ -27,7 +27,7 @@ def main():
             break
             cv.destroyAllWindows()
 
-    #snapshot ostatniej klatki
+    #snapshot of latest frame
     frame=next(read_camera(0))
     frame = cv.flip(frame,1)
     frame,sub_frame=rectangle(frame)
@@ -36,7 +36,7 @@ def main():
     plot_hist(sub_frame)
     frame_calibrated,low1,up1,low2,up2=hsv_filter(sub_frame)
 
-    #czas 
+    #time
     for frame in read_camera(0):
         frame = cv.flip(frame,1)
         frame_normal = frame
@@ -52,8 +52,6 @@ def main():
         if key == ord('p'):
             cv.waitKey(-1)
 
-   
-    
 if __name__ == "__main__":
     main()        
         

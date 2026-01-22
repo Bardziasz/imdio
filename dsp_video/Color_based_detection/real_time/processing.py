@@ -32,7 +32,7 @@ def filter_threshold(frame):
     kernel1 = np.ones((5,5), np.uint8)
     frame = cv.erode(frame, kernel1, iterations=1)
     frame = cv.dilate(frame, kernel1, iterations=1)
-    frame[:,:,2]=np.clip(frame[:,:,2]*1.5,0,255)
+    frame[:,:,2]=np.clip(frame[:,:,2]*1.5,0,255) #increasing red color
     frame = cv.cvtColor(frame,cv.COLOR_HSV2BGR)
     frame = cv.cvtColor(frame,cv.COLOR_BGR2GRAY)
 

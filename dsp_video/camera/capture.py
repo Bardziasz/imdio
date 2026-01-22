@@ -1,4 +1,5 @@
 import cv2 as cv
+
 #camera capture and resizing
 
 def read_camera(video):

@@ -1,5 +1,7 @@
 import cv2 as cv
 import numpy as np
+
+#function that draws rectangle used for calibration
 def rectangle(frame):
     [height,width,channel]=frame.shape
     h=width//4
