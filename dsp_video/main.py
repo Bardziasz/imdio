@@ -56,6 +56,8 @@ def main():
                     current_gest=None
                     flag_recording = False
 
+            #printing percentile of z-score in loop for error visibility
+            error=check_gesture(matrix,gestures_buffer)
             
         cv.destroyAllWindows()
 
