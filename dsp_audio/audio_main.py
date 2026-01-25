@@ -125,6 +125,7 @@ def callback(indata, frames, time, status):
                         min_dist = min(dist1, dist2)
                         if min_dist <= dtw_threshold:
                             word_id = 0 if dist1 <= dist2 else 1
+                        print(f"Word {word_id + 1} was said")
                         else:
                             print("DTW reject: unknown word")
                     else:
