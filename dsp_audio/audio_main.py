@@ -1,7 +1,7 @@
 #made by: Michał Świtalski
 #imdio week three, 22.11.2025
 
-#edited 23.11.2025, 15.12.2025, 6.01,2026, 8.01.2026, 21.01.2026, 22.01.2026
+#edited 23.11.2025, 15.12.2025, 6.01,2026, 8.01.2026, 21.01.2026, 22.01.2026, 25.01.2026
 
 import vad
 import sounddevice as sddev
@@ -19,8 +19,8 @@ import scoring
 from mfcc_f import extract_mfcc
 from dtw import dtw
 
-import os
-import glob
+
+import time as ptime
 
 
 f_duration = 0.05   #frame duration 50 ms
@@ -39,14 +39,10 @@ control_q = Queue()
 
 dtw_threshold = 50 # max acceptable DTW distance
 
-
-script_dir = os.path.dirname(os.path.abspath(__file__))
-save_dir = os.path.join(script_dir, "saved_words")
 template_mfccs = []
-_template_files = sorted(glob.glob(os.path.join(_save_dir, "word_*.npy")))[:2]
-for _tf in _template_files:
-    _w = numpy.load(_tf)
-    template_mfccs.append(extract_mfcc(_w, fs=fs, n_mfcc=13))
+
+counter = 0 ############################################################################################################### #++
+
 
 
 
@@ -76,7 +72,7 @@ stream_cal.close()
 
 
 def callback(indata, frames, time, status):
-    global inside_word, silent_fr_count, word_frames, words_q, word_scores, prev_mfcc #####
+    global inside_word, silent_fr_count, word_frames, words_q, word_scores, prev_mfcc, counter, template_mfccs #####  #++
     if status:
         print(status)
     frame = indata[:, 0].copy()
@@ -105,33 +101,40 @@ def callback(indata, frames, time, status):
                 word_frames = []
                 print("word ends")
 
-                #####
-                avg_score = 0.0
-                if word_scores:
-                    avg_score = sum(word_scores) / len(word_scores)
-                    print(f"AVG SCORE: {avg_score:.1f}")
-                #####
                 curr_mfcc = extract_mfcc(word, fs=fs, n_mfcc=13)
 
-                word_id = -1
-                if len(template_mfccs) >= 2:
-                    dist1 = dtw(template_mfccs[0], curr_mfcc)
-                    dist2 = dtw(template_mfccs[1], curr_mfcc)
-                    print(f"DTW comp. to template #1: {dist1:.3f}")
-                    print(f"DTW comp. to template #2: {dist2:.3f}")
-                    min_dist = min(dist1, dist2)
-                    if min_dist <= dtw_threshold:
-                        word_id = 0 if dist1 <= dist2 else 1
-                    else:
-                        print("DTW reject: unknown word")
+                if counter < 2:
+                    print(f"Recorded command number {counter + 1}")
+                    template_mfccs.append(curr_mfcc)  #++
+                    counter += 1
                 else:
-                    print("No templates loaded")
 
-                if word_id != -1:
-                    control_q.put((word_id, float(avg_score)))
+                    #####
+                    avg_score = 0.0
+                    if word_scores:
+                        avg_score = sum(word_scores) / len(word_scores)
+                        print(f"AVG SCORE: {avg_score:.1f}")
+                    #####
 
-                ########################################################
-                words_q.put(word)
+                    word_id = -1
+                    if len(template_mfccs) >= 2:
+                        dist1 = dtw(template_mfccs[0], curr_mfcc)
+                        dist2 = dtw(template_mfccs[1], curr_mfcc)
+                        print(f"DTW comp. to template #1: {dist1:.3f}")
+                        print(f"DTW comp. to template #2: {dist2:.3f}")
+                        min_dist = min(dist1, dist2)
+                        if min_dist <= dtw_threshold:
+                            word_id = 0 if dist1 <= dist2 else 1
+                        else:
+                            print("DTW reject: unknown word")
+                    else:
+                        print("No templates loaded")
+
+                    if word_id != -1:
+                        control_q.put((word_id, float(avg_score)))
+
+                    ########################################################
+                    words_q.put(word)
             elif len(word_frames) > 0:
                 print("not a word")
                 word_frames = []
@@ -140,6 +143,7 @@ def callback(indata, frames, time, status):
 def start():
     with sddev.InputStream(samplerate = fs, blocksize = f_samples, channels = channel, callback = callback, dtype='int16'): #dtype added for silero, 15.12
         print("ctrl c to exit")
+        input("Please record the commands")
         while True:
             try:
                 word = words_q.get(timeout = 0.05)
