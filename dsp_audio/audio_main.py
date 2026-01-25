@@ -20,8 +20,6 @@ from mfcc_f import extract_mfcc
 from dtw import dtw
 
 
-import time as ptime
-
 
 f_duration = 0.05   #frame duration 50 ms
 fs = 16000      #sampling rate (Hz)
