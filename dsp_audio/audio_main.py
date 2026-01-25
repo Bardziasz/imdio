@@ -144,7 +144,7 @@ def callback(indata, frames, time, status):
 def start():
     with sddev.InputStream(samplerate = fs, blocksize = f_samples, channels = channel, callback = callback, dtype='int16'): #dtype added for silero, 15.12
         print("ctrl c to exit")
-        input("Please record the commands")
+        input("Please record the commands\n")
         while True:
             try:
                 word = words_q.get(timeout = 0.05)
